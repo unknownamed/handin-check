@@ -39,11 +39,36 @@ try:
         assert sorted(page.locator(".status").all_text_contents())==sorted(["Contents differ","Missing","Name differs","Unchanged"])
         page.screenshot(path=str(images/"receipt-comparison.png"))
         page.locator("#receipt").set_input_files(fixture("invalid.json","not json"))
-        page.locator("#notice").get_by_text("The selected file is not valid JSON.").wait_for()
+        page.locator("#old-error").get_by_text("The selected file is not valid JSON.",exact=False).wait_for()
+        assert page.locator(".data-row").count()==4
+        page.locator("#filter").check()
+        assert page.locator(".data-row").count()==3
+        with page.expect_download() as report:
+            page.locator("#save-report").click()
+        import json
+        report_path=Path(tmp)/"comparison.json"
+        report.value.save_as(str(report_path))
+        content=json.loads(report_path.read_text(encoding="utf-8"))
+        assert len(content["differences"])==4 and content["example"] is False
+        page.locator("#reset").click()
+        assert page.locator("#old-files").evaluate("node=>node===document.activeElement")
+        assert page.locator("#save-report").is_disabled()
+        page.locator("#old-files").set_input_files(fixture("same.txt","hello"))
+        page.locator("#new-files").set_input_files(fixture("same.txt","hello"))
+        page.get_by_text("Every name and fingerprint matches.").wait_for()
+        page.locator("#filter").check()
+        page.get_by_text("There are no differences to display.").wait_for()
+        page.locator("#reset").click()
+        page.keyboard.press("Tab")
+        assert page.locator("#receipt").evaluate("node=>node===document.activeElement")
+        page.keyboard.press("Tab")
+        assert page.locator("#new-files").evaluate("node=>node===document.activeElement")
         page.locator("#example").click()
         page.locator(".data-row").nth(4).wait_for()
-        page.set_viewport_size({"width":390,"height":844})
+        page.set_viewport_size({"width":320,"height":720})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert page.locator(".suffix").first.is_visible()
+        page.screenshot(path=str(images/"mobile.png"),full_page=True)
         assert not external, external
         print("Passed the live example, export, reload, comparison, malformed receipt, mobile-width and local-network checks.")
         browser.close()

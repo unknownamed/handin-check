@@ -12,6 +12,8 @@ Receipts contain filenames, byte lengths and SHA-256 fingerprints. Keep them pri
 
 ## Validation
 
+The “Differences only” control filters the on-screen list. “Download comparison” exports every comparison row, including unchanged files and both sets of fingerprints. The JSON marks whether it came from the example. A failed replacement retains the last valid selection. Files, receipts and comparisons remain local to the current page until you choose to download them. Clear files resets the session. Byte counts remain visible at mobile widths.
+
 Run `node --test test.js` with a modern Node.js version. Ten unit tests cover fixed SHA-256 vectors, zero-byte files, Unicode names, repeated content, swaps, equal-size edits, malformed receipts and size limits. For the browser interface, serve this directory on localhost with `python -m http.server`. The optional Playwright script `browser_check.py` opens a temporary local server, exercises the browser’s real file selection and receipt download, imports the saved receipt, confirms all expected comparison rows, rejects malformed JSON and checks a phone-width layout. It also checks that the app makes no external network requests during that test. Set `HANDIN_BROWSER` to an installed Chromium binary, or install Playwright's Chromium browser.
 
 ![Example comparison](images/example.png)
