@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Check which assignment files changed, disappeared, or just have a new name. Browser-only SHA-256 comparison."><title>Handin Check</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div class="wrap brand"><span class="stamp" aria-hidden="true">H</span><strong>Handin Check</strong><span class="privacy">Files stay on this device</span></div></header>
+<main class="wrap"><section class="intro"><h1>Which files changed<br>before hand-in?</h1><p>Compare the copy you reviewed with the files you’re about to submit. The check reads their contents, even when the names haven’t changed.</p></section>
+<section class="controls" aria-label="File sets">
+  <div class="set"><h2>Reviewed copy</h2><p id="old-status">No reference selected</p><div class="actions"><label class="button" for="old-files">Choose files</label><input id="old-files" type="file" multiple><label class="link" for="receipt">Open receipt</label><input id="receipt" type="file" accept=".json,application/json"></div></div>
+  <div class="set"><h2>Hand-in copy</h2><p id="new-status">No hand-in files selected</p><div class="actions"><label class="button" for="new-files">Choose files</label><input id="new-files" type="file" multiple></div></div>
+</section>
+<p class="limit">Choose individual files, up to 64 MiB each. A saved reference receipt contains the file names, sizes and SHA-256 fingerprints.</p>
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="report" aria-label="Comparison"><div class="report-head"><div><div class="mode" id="mode">EXAMPLE COMPARISON</div><h2>File differences</h2></div><button id="example" class="text-button">Load example</button></div>
+<div id="summary" aria-live="polite"></div><div id="rows"></div>
+<div class="footer-actions"><button id="save" class="text-button" disabled>Save reference receipt</button><button id="reset" class="text-button">Clear files</button></div>
+</section>
+<details><summary>How the comparison works</summary><p>Each file is represented by a SHA-256 digest and its byte count. Exact name-and-content matches are paired first. Matching bytes under different names are paired next. The remaining files are compared by name. Identical copies can be paired in more than one way. The app uses alphabetical order and cannot tell who renamed a file.</p><p>This tool examines individual files. It compares ZIP archives as whole files and cannot verify their internal directory structure. Visual appearance, authorship and actual delivery to a school are outside this check. Refreshing the page clears the selected files.</p></details>
+</main><script type="module" src="app.js"></script></body></html>
